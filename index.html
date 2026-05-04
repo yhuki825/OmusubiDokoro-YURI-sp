@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="おむすび処 百合は、江戸川区を拠点に事業者支援と生活サービス支援を行う個人事業です。人と人、企業とサービスを誠実に結びます。" />
+  <title>おむすび処 百合｜事業者支援・生活サービス支援</title>
+
+  <!-- Cloudflare Pagesでそのまま配置しやすい単一HTML構成です -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sumi: '#24211f',
+            ink: '#33302d',
+            rice: '#fbf7ef',
+            washi: '#f3eadb',
+            yuri: '#6d5bd0',
+            yuriDark: '#332a68',
+            gold: '#b89149'
+          },
+          fontFamily: {
+            sans: ['Noto Sans JP', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif JP', 'serif']
+          },
+          boxShadow: {
+            soft: '0 24px 80px rgba(52, 42, 28, 0.12)',
+            glow: '0 20px 60px rgba(109, 91, 208, 0.22)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(184, 145, 73, 0.16), transparent 34rem),
+        radial-gradient(circle at 80% 10%, rgba(109, 91, 208, 0.14), transparent 28rem),
+        #fbf7ef;
+    }
+
+    .grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #6d5bd0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 2.2rem;
+      height: 1px;
+      background: linear-gradient(90deg, #6d5bd0, rgba(109, 91, 208, 0));
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.45rem;
+      width: 100%;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+      background: #6d5bd0;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    @media (max-width: 768px) {
+      .section-label::before {
+        width: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="grain text-ink antialiased">
+  <header id="siteHeader" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto max-w-7xl px-5 py-4 md:px-8">
+      <div class="flex items-center justify-between rounded-full border border-white/40 bg-white/55 px-5 py-3 shadow-sm backdrop-blur-xl transition-all duration-300 md:px-7" id="headerInner">
+        <a href="#top" class="group flex items-center gap-3" aria-label="おむすび処 百合 トップへ">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-sumi text-sm font-black text-rice shadow-soft transition-transform group-hover:scale-105">結</span>
+          <span class="leading-tight">
+            <span class="block font-serif text-lg font-black tracking-tight text-sumi md:text-xl">おむすび処 百合</span>
+            <span class="block text-[0.62rem] font-bold tracking-[0.25em] text-stone-500">OMUSUBI-DOKORO YURI</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-8 md:flex" aria-label="メインナビゲーション">
+          <a class="nav-link text-sm font-bold text-stone-700 hover:text-yuri" href="#philosophy">想い</a>
+          <a class="nav-link text-sm font-bold text-stone-700 hover:text-yuri" href="#business">事業者支援</a>
+          <a class="nav-link text-sm font-bold text-stone-700 hover:text-yuri" href="#life">生活支援</a>
+          <a class="nav-link text-sm font-bold text-stone-700 hover:text-yuri" href="#profile">事業所概要</a>
+        </nav>
+
+        <button id="menuButton" class="grid h-11 w-11 place-items-center rounded-full border border-stone-200 bg-white text-sumi md:hidden" aria-label="メニューを開く" aria-expanded="false">
+          <span class="relative block h-4 w-5">
+            <span class="absolute left-0 top-0 h-0.5 w-5 rounded-full bg-sumi transition-all" id="barTop"></span>
+            <span class="absolute left-0 top-1/2 h-0.5 w-5 -translate-y-1/2 rounded-full bg-sumi transition-all" id="barMiddle"></span>
+            <span class="absolute bottom-0 left-0 h-0.5 w-5 rounded-full bg-sumi transition-all" id="barBottom"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="pointer-events-none fixed inset-x-5 top-24 z-40 origin-top scale-95 rounded-3xl border border-white/60 bg-white/95 p-6 opacity-0 shadow-soft backdrop-blur-xl transition-all duration-300 md:hidden">
+      <nav class="grid gap-2" aria-label="モバイルナビゲーション">
+        <a class="rounded-2xl px-4 py-4 font-bold text-sumi hover:bg-rice" href="#philosophy">想い</a>
+        <a class="rounded-2xl px-4 py-4 font-bold text-sumi hover:bg-rice" href="#business">事業者支援</a>
+        <a class="rounded-2xl px-4 py-4 font-bold text-sumi hover:bg-rice" href="#life">生活支援</a>
+        <a class="rounded-2xl px-4 py-4 font-bold text-sumi hover:bg-rice" href="#profile">事業所概要</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="relative isolate flex min-h-screen items-center overflow-hidden px-5 pt-28 md:px-8">
+      <div class="absolute inset-0 -z-20">
+        <img src="kanenori-lake-7938396.jpg" alt="穏やかな日本の風景" class="h-full w-full object-cover opacity-20" />
+        <div class="absolute inset-0 bg-gradient-to-b from-rice/30 via-rice/80 to-rice"></div>
+      </div>
+      <div class="absolute left-1/2 top-32 -z-10 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-white/35 blur-3xl"></div>
+
+      <div class="mx-auto grid w-full max-w-7xl items-center gap-12 md:grid-cols-[1.5fr_0.9fr]">
+        <div class="max-w-4xl">
+          <p class="mb-5 inline-flex rounded-full border border-yuri/20 bg-white/65 px-4 py-2 text-xs font-black tracking-[0.22em] text-yuri shadow-sm backdrop-blur">EDOGAWA BASED PARTNER</p>
+          <h1 class="font-serif text-5xl font-black leading-[1.12] tracking-tight text-sumi md:text-7xl lg:text-8xl">
+            事業と暮らしに<span class="relative inline-block whitespace-nowrap text-yuriDark"><span class="relative z-10">よいご縁</span><span class="absolute bottom-2 left-0 -z-0 h-4 w-full rounded-full bg-gold/25 md:bottom-3 md:h-5"></span></span>を結ぶ。
+          </h1>
+          <p class="mt-7 max-w-2xl text-base font-medium leading-8 text-stone-600 md:text-lg md:leading-9">
+            「おむすび処 百合」は、江戸川区を拠点に活動する個人事業です。事業者支援と生活サービス支援を通じて、必要な人・情報・サービスを丁寧につなぎます。
+          </p>
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#business" class="group inline-flex items-center justify-center rounded-full bg-sumi px-8 py-4 text-sm font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-yuriDark">
+              サービスを見る
+              <svg class="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#profile" class="inline-flex items-center justify-center rounded-full border border-stone-300 bg-white/70 px-8 py-4 text-sm font-black text-sumi backdrop-blur transition hover:-translate-y-0.5 hover:border-yuri hover:text-yuriDark">
+              事業所概要へ
+            </a>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md md:max-w-lg">
+          <div class="absolute -left-8 -top-8 h-32 w-32 rounded-full bg-gold/25 blur-2xl"></div>
+          <div class="absolute -bottom-8 -right-8 h-40 w-40 rounded-full bg-yuri/20 blur-2xl"></div>
+          <div class="relative overflow-hidden rounded-[2.5rem] border border-white/70 bg-white/55 p-5 shadow-soft backdrop-blur-xl">
+            <img src="ccfb-finance-4858797.jpg" alt="おむすびと和の温かさを想起させるイメージ" class="aspect-[4/5] w-full rounded-[2rem] object-cover" />
+            <div class="absolute bottom-9 left-9 right-9 rounded-3xl bg-white/86 p-5 shadow-soft backdrop-blur-xl">
+              <p class="text-xs font-black tracking-[0.18em] text-yuri">CONCEPT</p>
+              <p class="mt-2 font-serif text-xl font-black leading-relaxed text-sumi">一つひとつの想いを確かなつながりへ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy" class="px-5 py-24 md:px-8 md:py-32">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div class="relative order-2 lg:order-1">
+            <div class="absolute -left-5 -top-5 h-full w-full rounded-[2.5rem] border border-gold/30"></div>
+            <div class="relative rounded-[2.5rem] bg-white p-8 shadow-soft md:p-10">
+              <p class="section-label">Philosophy</p>
+              <h2 class="mt-5 font-serif text-3xl font-black leading-tight text-sumi md:text-5xl">屋号に込めた誠実な「お結び」の想い</h2>
+              <div class="mt-8 space-y-6 text-base leading-8 text-stone-600">
+                <p>日本人の心の糧である「おむすび」。それは、ひとつひとつの粒が結びつき、大きな力になることを象徴しています。</p>
+                <p>「百合」には、純粋さや無垢さを思わせる凛とした美しさがあります。邪念のない誠実なマッチングを通じて、お客様の事業や生活がより豊かに色づくよう、真心を込めてお手伝いします。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-1 lg:order-2">
+            <p class="mb-5 text-sm font-black tracking-[0.18em] text-gold">THE WAY WE CONNECT</p>
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div class="rounded-3xl bg-white/70 p-6 shadow-sm backdrop-blur">
+                <p class="font-serif text-4xl font-black text-yuriDark">01</p>
+                <h3 class="mt-5 font-bold text-sumi">聴く</h3>
+                <p class="mt-2 text-sm leading-7 text-stone-600">状況やお悩みを丁寧に伺い、必要な支援を整理します。</p>
+              </div>
+              <div class="rounded-3xl bg-white/70 p-6 shadow-sm backdrop-blur">
+                <p class="font-serif text-4xl font-black text-yuriDark">02</p>
+                <h3 class="mt-5 font-bold text-sumi">見つける</h3>
+                <p class="mt-2 text-sm leading-7 text-stone-600">最適なパートナーやサービスの選択肢を見極めます。</p>
+              </div>
+              <div class="rounded-3xl bg-white/70 p-6 shadow-sm backdrop-blur">
+                <p class="font-serif text-4xl font-black text-yuriDark">03</p>
+                <h3 class="mt-5 font-bold text-sumi">結ぶ</h3>
+                <p class="mt-2 text-sm leading-7 text-stone-600">安心して次へ進めるよう、わかりやすく橋渡しします。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="business" class="relative overflow-hidden bg-white px-5 py-24 md:px-8 md:py-32">
+      <div class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-yuri/10 blur-3xl"></div>
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-14 max-w-3xl">
+          <p class="section-label">For Business</p>
+          <h2 class="mt-5 font-serif text-4xl font-black leading-tight text-sumi md:text-6xl">事業の成長を加速する<br>実践的なつながりづくり</h2>
+          <p class="mt-6 text-base leading-8 text-stone-600 md:text-lg">営業活動や事業拡大に必要な外部リソースを、状況に合わせて柔軟にご提案します。</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="group rounded-[2rem] border border-stone-100 bg-rice p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft md:p-10">
+            <div class="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-yuriDark shadow-sm transition group-hover:scale-105">
+              <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3L13 7"/><path d="M6 8l4 4"/><path d="m3 11 3-3 4 4-3 3z"/><path d="m14 4 7 7"/><path d="M21 11 18 8"/></svg>
+            </div>
+            <p class="text-sm font-black tracking-[0.16em] text-yuri">BUSINESS MATCHING</p>
+            <h3 class="mt-3 font-serif text-2xl font-black text-sumi md:text-3xl">ビジネスマッチング</h3>
+            <p class="mt-5 leading-8 text-stone-600">最適なパートナー企業や専門家をご紹介し、事業の加速をサポートします。新しい販路、協業先、外部人材の検討など、目的に合わせた接点づくりを支援します。</p>
+          </article>
+
+          <article class="group rounded-[2rem] border border-stone-100 bg-rice p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft md:p-10">
+            <div class="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-yuriDark shadow-sm transition group-hover:scale-105">
+              <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/><path d="M5 19V5"/></svg>
+            </div>
+            <p class="text-sm font-black tracking-[0.16em] text-yuri">SALES SUPPORT</p>
+            <h3 class="mt-3 font-serif text-2xl font-black text-sumi md:text-3xl">営業支援・代行</h3>
+            <p class="mt-5 leading-8 text-stone-600">ターゲット選定からアプローチ設計まで、営業活動を実務面からバックアップします。営業プロセスの改善提案や外部リソース活用のご相談にも対応します。</p>
+          </article>
+        </div>
+
+        <div class="mt-10 rounded-[2rem] border border-dashed border-yuri/30 bg-white p-6 text-center shadow-sm md:p-8">
+          <p class="text-sm font-bold leading-8 text-stone-600">小規模事業者・個人事業主の方にも、状況に応じた無理のない支援をご提案します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="life" class="relative isolate overflow-hidden bg-sumi px-5 py-24 text-white md:px-8 md:py-32">
+      <div class="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_20%_10%,rgba(184,145,73,0.24),transparent_32rem),radial-gradient(circle_at_90%_30%,rgba(109,91,208,0.28),transparent_30rem)]"></div>
+      <div class="absolute -right-10 top-10 -z-10 hidden opacity-10 md:block">
+        <svg class="h-64 w-64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+      </div>
+
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-14 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div>
+            <p class="section-label text-gold">For Lifestyle</p>
+            <h2 class="mt-5 font-serif text-4xl font-black leading-tight md:text-6xl">暮らしの選択を<br>もっとわかりやすく快適に</h2>
+          </div>
+          <p class="text-base leading-8 text-stone-200 md:text-lg">日々の暮らしに欠かせないインフラを見直し、<br>複雑な契約や比較検討をわかりやすくサポートします。</p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="rounded-[2rem] border border-white/10 bg-white/10 p-7 backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/15">
+            <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-gold">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg>
+            </div>
+            <h3 class="text-xl font-black">電気・ガス取次</h3>
+            <p class="mt-4 text-sm leading-7 text-stone-300">現在の利用状況を踏まえ、暮らしに合う選択肢をわかりやすくご案内します。</p>
+          </article>
+
+          <article class="rounded-[2rem] border border-white/10 bg-white/10 p-7 backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/15">
+            <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-gold">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            </div>
+            <h3 class="text-xl font-black">携帯電話・通信</h3>
+            <p class="mt-4 text-sm leading-7 text-stone-300">複雑になりがちな料金プランや通信環境の比較をサポートします。</p>
+          </article>
+
+          <article class="rounded-[2rem] border border-white/10 bg-white/10 p-7 backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/15">
+            <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-gold">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5S6 9 6 14a6 6 0 0 0 12 0c0-5-6-11.5-6-11.5Z"/></svg>
+            </div>
+            <h3 class="text-xl font-black">ウォーターサーバー</h3>
+            <p class="mt-4 text-sm leading-7 text-stone-300">ご家庭や事業所の使い方に合わせて、無理なく続けやすい導入を支援します。</p>
+          </article>
+        </div>
+
+        <div class="mt-10 grid gap-4 rounded-[2rem] border border-white/10 bg-white/[0.07] p-6 backdrop-blur-xl md:grid-cols-2 md:p-8">
+          <div class="flex gap-4">
+            <span class="mt-1 h-2.5 w-2.5 flex-none rounded-full bg-gold"></span>
+            <p class="text-sm leading-7 text-stone-200">最新のキャンペーン情報を踏まえた選択肢をご案内します。</p>
+          </div>
+          <div class="flex gap-4">
+            <span class="mt-1 h-2.5 w-2.5 flex-none rounded-full bg-gold"></span>
+            <p class="text-sm leading-7 text-stone-200">面倒な比較検討や手続きを、地域に根ざした窓口としてサポートします。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile" class="px-5 py-24 md:px-8 md:py-32">
+      <div class="mx-auto max-w-5xl">
+        <div class="mb-12 text-center">
+          <p class="section-label justify-center">Profile</p>
+          <h2 class="mt-5 font-serif text-4xl font-black text-sumi md:text-6xl">事業所概要</h2>
+        </div>
+
+        <div class="overflow-hidden rounded-[2.5rem] border border-white/70 bg-white/80 shadow-soft backdrop-blur-xl">
+          <div class="bg-sumi px-7 py-8 text-white md:px-10">
+            <p class="text-sm font-bold tracking-[0.18em] text-gold">OMUSUBI-DOKORO YURI</p>
+            <h3 class="mt-3 font-serif text-3xl font-black">おむすび処 百合</h3>
+          </div>
+
+          <dl class="divide-y divide-stone-200 px-7 py-4 md:px-10">
+            <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+              <dt class="font-black text-stone-500">屋号</dt>
+              <dd class="text-lg font-bold text-sumi">おむすび処 百合</dd>
+            </div>
+            <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+              <dt class="font-black text-stone-500">代表者</dt>
+              <dd class="text-lg font-bold text-sumi">中野 百合</dd>
+            </div>
+            <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+              <dt class="font-black text-stone-500">事業内容</dt>
+              <dd class="leading-8 text-stone-700">事業者支援事業（マッチング、営業支援など）<br>生活サービス支援事業（電気、携帯、ウォーターサーバー等の取次）</dd>
+            </div>
+            <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+              <dt class="font-black text-stone-500">所在地</dt>
+              <dd class="leading-8 text-stone-700">
+                <span class="inline-flex items-start gap-2">
+                  <svg class="mt-1 h-5 w-5 flex-none text-yuri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>〒133-0051　東京都江戸川区<br><span class="text-sm text-stone-500">※詳細はお問い合わせ時にお伝えいたします。</span></span>
+                </span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#171513] px-5 py-12 text-stone-400 md:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="font-serif text-2xl font-black text-white">おむすび処 百合</p>
+        <p class="mt-2 text-sm">Connecting businesses and lifestyles with sincerity.</p>
+      </div>
+      <nav class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold" aria-label="フッターナビゲーション">
+        <a class="hover:text-white" href="#philosophy">想い</a>
+        <a class="hover:text-white" href="#business">事業者支援</a>
+        <a class="hover:text-white" href="#life">生活支援</a>
+        <a class="hover:text-white" href="#profile">事業所概要</a>
+      </nav>
+      <p class="text-xs tracking-[0.16em]">&copy; <span id="year"></span> OMUSUBI-DOKORO YURI.</p>
+    </div> 
+  </footer>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const headerInner = document.getElementById('headerInner');
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const barTop = document.getElementById('barTop');
+    const barMiddle = document.getElementById('barMiddle');
+    const barBottom = document.getElementById('barBottom');
+    const year = document.getElementById('year');
+
+    year.textContent = new Date().getFullYear();
+
+    function updateHeader() {
+      if (window.scrollY > 40) {
+        headerInner.classList.add('bg-white/88', 'shadow-soft');
+      } else {
+        headerInner.classList.remove('bg-white/88', 'shadow-soft');
+      }
+    }
+
+    function setMenu(open) {
+      menuButton.setAttribute('aria-expanded', String(open));
+      mobileMenu.classList.toggle('pointer-events-none', !open);
+      mobileMenu.classList.toggle('opacity-0', !open);
+      mobileMenu.classList.toggle('scale-95', !open);
+      mobileMenu.classList.toggle('opacity-100', open);
+      mobileMenu.classList.toggle('scale-100', open);
+      barTop.classList.toggle('top-1/2', open);
+      barTop.classList.toggle('-translate-y-1/2', open);
+      barTop.classList.toggle('rotate-45', open);
+      barMiddle.classList.toggle('opacity-0', open);
+      barBottom.classList.toggle('bottom-1/2', open);
+      barBottom.classList.toggle('translate-y-1/2', open);
+      barBottom.classList.toggle('-rotate-45', open);
+    }
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      setMenu(!isOpen);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+  </script>
+</body>
+</html>
